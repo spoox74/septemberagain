@@ -2,9 +2,21 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>SEPTEMBER AGAIN | Official Website</title>
-    <meta name="description" content="September Again - Rock Alternatif / Metal / Trip-Hop. Nouvel album Seven Years (2025).">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>September Again | Metal alternatif – Site officiel</title>
+    <meta name="description" content="September Again, groupe de metal alternatif né dans les Alpes françaises. Album Seven Years (2025), clips, streaming et contact booking.">
+    <link rel="canonical" href="https://septemberagain.fr/">
+    <link rel="icon" type="image/png" href="./favicon.png">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <meta name="theme-color" content="#050A14">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="September Again">
+    <meta property="og:title" content="September Again | Metal alternatif">
+    <meta property="og:description" content="Metal alternatif des Alpes françaises. Nouvel album Seven Years (2025).">
+    <meta property="og:url" content="https://septemberagain.fr/">
+    <meta property="og:image" content="https://septemberagain.fr/og-image.jpg">
+    <meta property="og:locale" content="fr_FR">
+    <meta name="twitter:card" content="summary_large_image">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,10 +36,13 @@
             --font-text: 'Roboto Mono', monospace;
         }
 
-        @font-face { font-family: 'Lovelo'; src: url('./Lovelo-Black.otf') format('opentype'), url('./Lovelo.otf') format('opentype'); font-weight: normal; font-style: normal; }
-        @font-face { font-family: 'Farray'; src: url('./Farray.otf') format('opentype'); font-weight: normal; font-style: normal; }
+        @font-face { font-family: 'Lovelo'; src: url('./Lovelo.otf') format('opentype'); font-weight: normal; font-style: normal; font-display: swap; }
+        @font-face { font-family: 'Farray'; src: url('./FARRAY.otf') format('opentype'); font-weight: normal; font-style: normal; font-display: swap; }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        section, footer { scroll-margin-top: 80px; }
+        .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
         body {
             background: linear-gradient(to bottom, #050A14 0%, #000000 100%);
@@ -36,14 +51,13 @@
             font-family: var(--font-text);
             line-height: 1.6;
             overflow-x: hidden;
-            scroll-behavior: smooth;
             -webkit-tap-highlight-color: transparent;
             min-height: 100vh;
         }
 
         .lang-en { display: none; } 
         body.english-mode .lang-fr { display: none; }
-        body.english-mode .lang-en { display: inline; }
+        body.english-mode .lang-en { display: revert; }
 
         a { text-decoration: none; color: inherit; transition: 0.3s; }
         ul { list-style: none; }
@@ -79,13 +93,13 @@
         .nav-socials img { width: 22px; height: 22px; opacity: 0.8; transition: 0.3s; filter: invert(1); }
         .nav-socials img:hover { opacity: 1; transform: scale(1.2); }
 
-        .hamburger { display: none; font-size: 2rem; cursor: pointer; color: var(--white); }
+        .hamburger { display: none; font-size: 2rem; cursor: pointer; color: var(--white); background: none; border: none; line-height: 1; }
 
         /* --- HERO SECTION --- */
         header { position: relative; overflow: hidden; height: 100vh; }
         .hero-bg {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background-image: url('./hero_03.png'); 
+            background-image: url('./hero.jpg'); 
             background-repeat: no-repeat; background-position: center center; background-size: cover; z-index: 0;
         }
 
@@ -115,6 +129,11 @@
         .video-item:hover img { filter: grayscale(0%); transform: scale(1.1); }
         .video-overlay { position: absolute; bottom: 0; left: 0; width: 100%; padding: 10px; background: linear-gradient(transparent, black); font-family: var(--font-subtitles); font-weight: bold; transform: translateY(100%); transition: 0.3s; pointer-events: none; }
         .video-item:hover .video-overlay { transform: translateY(0); }
+        /* Écrans tactiles : pas de survol, on affiche directement titre et couleurs */
+        @media (hover: none) {
+            .video-overlay { transform: translateY(0); }
+            .video-item img { filter: grayscale(0%); }
+        }
 
         /* FOOTER & CONTACT */
         footer { background: rgba(0,0,0,0.6); padding: 80px 10%; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); }
@@ -145,6 +164,8 @@
         .email-box p { color: #888; font-size: 0.8rem; margin-bottom: 5px; letter-spacing: 1px; }
         .email-box a { color: var(--white); font-weight: bold; font-size: clamp(0.75rem, 3vw, 1rem); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .email-box a:hover { color: var(--red); }
+        .booking-intro { color: #aaa; font-size: 0.85rem; max-width: 600px; margin: 0 auto 25px auto; }
+        .booking-intro a { color: var(--cyan); }
 
         .epk-container { margin: 40px 0; }
         .epk-btn { display: inline-block; padding: 15px 40px; border: 2px solid var(--white); color: var(--white); font-family: var(--font-titles); font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px; transition: 0.3s; background: transparent; cursor: pointer; }
@@ -155,7 +176,7 @@
            ========================================= */
         @media (max-width: 768px) {
             header { height: 100vh; height: 100dvh; }
-            .hero-bg { background-image: url('./hero_mobile.png'); background-size: cover; background-position: center top; }
+            .hero-bg { background-image: url('./hero_mobile.jpg'); background-size: cover; background-position: center top; }
 
             /* ON FORCE LE CENTRAGE DES ICONES UNIQUEMENT ICI */
             nav { justify-content: space-between; padding: 0 4%; }
@@ -180,7 +201,7 @@
             .nav-links.active { display: flex; }
             
             h2 { font-size: 1.5rem; padding-left: 10px; border-left-width: 3px; margin-bottom: 1.5rem; }
-            .bio-text { font-size: 0.85rem; line-height: 1.5; }
+            .bio-text { font-size: 0.85rem; line-height: 1.5; text-align: left; }
             .album-title { font-size: 0.9rem; margin-bottom: 2px; }
             .album-date { font-size: 0.75rem; }
             .tracklist { display: none; }
@@ -198,60 +219,61 @@
 
     <nav>
         <div class="nav-logo">
-            <a href="#home"><img src="./logo_sa_02.png" alt="SA Logo"></a>
+            <a href="#home"><img src="./logo.png" alt="September Again – accueil" width="38" height="50"></a>
         </div>
 
-        <div class="hamburger" onclick="toggleMenu()">☰</div>
+        <button class="hamburger" type="button" aria-label="Menu" aria-controls="navLinks" aria-expanded="false" onclick="toggleMenu()">☰</button>
 
         <div class="nav-links" id="navLinks">
-            <a href="#bio" onclick="toggleMenu()"><span class="lang-fr">BIOGRAPHIE</span><span class="lang-en">BIOGRAPHY</span></a>
-            <a href="#music" onclick="toggleMenu()"><span class="lang-fr">DISCOGRAPHIE</span><span class="lang-en">MUSIC</span></a>
-            <a href="#videos" onclick="toggleMenu()"><span class="lang-fr">CLIPS</span><span class="lang-en">VIDEOS</span></a>
-            <a href="#contact" onclick="toggleMenu()">CONTACT</a>
-            <a href="#streaming" onclick="toggleMenu()">STREAMING</a>
-            <a href="https://septemberagain.bandcamp.com/merch" target="_blank" class="nav-shop-btn" onclick="toggleMenu()">SHOP</a>
-            <a href="./SeptemberAgain_EPK.pdf" download class="nav-epk-btn">PRESS KIT</a>
-            <a class="lang-switch" onclick="toggleLanguage()"><span id="btn-fr" class="active-lang">FR</span> | <span id="btn-en">EN</span></a>
+            <a href="#bio" onclick="closeMenu()"><span class="lang-fr">BIOGRAPHIE</span><span class="lang-en">BIOGRAPHY</span></a>
+            <a href="#music" onclick="closeMenu()"><span class="lang-fr">DISCOGRAPHIE</span><span class="lang-en">DISCOGRAPHY</span></a>
+            <a href="#streaming" onclick="closeMenu()">STREAMING</a>
+            <a href="#videos" onclick="closeMenu()"><span class="lang-fr">CLIPS</span><span class="lang-en">VIDEOS</span></a>
+            <a href="#contact" onclick="closeMenu()"><span class="lang-fr">CONTACT &amp; BOOKING</span><span class="lang-en">CONTACT &amp; BOOKING</span></a>
+            <a href="https://septemberagain.bandcamp.com/merch" target="_blank" rel="noopener" class="nav-shop-btn" onclick="closeMenu()">SHOP</a>
+            <a href="./SeptemberAgain_EPK.pdf" download class="nav-epk-btn" onclick="closeMenu()"><span class="lang-fr">DOSSIER DE PRESSE</span><span class="lang-en">PRESS KIT</span></a>
+            <a class="lang-switch" href="#" role="button" aria-label="Changer de langue / Switch language" onclick="toggleLanguage(); return false;"><span id="btn-fr" class="active-lang">FR</span> | <span id="btn-en">EN</span></a>
         </div>
 
         <div class="nav-socials">
-            <a href="https://www.facebook.com/SeptemberAgain" target="_blank"><img src="./social_facebook.png" alt="FB"></a>
-            <a href="https://www.instagram.com/september_again/" target="_blank"><img src="./social_instagram.png" alt="IG"></a>
-            <a href="https://www.tiktok.com/@septemberagainband" target="_blank"><img src="./social_tiktok.png" alt="TikTok"></a>
-            <a href="https://www.youtube.com/c/septemberagainsa" target="_blank"><img src="./social_youtube.png" alt="YT"></a>
-            <a href="https://septemberagain.bandcamp.com/music" target="_blank"><img src="./social_bandcamp.png" alt="Bandcamp"></a>
-            <a href="https://linktr.ee/september.again" target="_blank"><img src="./social_linktree.png" alt="Linktree"></a>
+            <a href="https://www.facebook.com/SeptemberAgain" target="_blank" rel="noopener"><img src="./social_facebook.png" alt="Facebook"></a>
+            <a href="https://www.instagram.com/september_again/" target="_blank" rel="noopener"><img src="./social_instagram.png" alt="Instagram"></a>
+            <a href="https://www.tiktok.com/@septemberagainband" target="_blank" rel="noopener"><img src="./social_tiktok.png" alt="TikTok"></a>
+            <a href="https://www.youtube.com/c/septemberagainsa" target="_blank" rel="noopener"><img src="./social_youtube.png" alt="YouTube"></a>
+            <a href="https://septemberagain.bandcamp.com/music" target="_blank" rel="noopener"><img src="./social_bandcamp.png" alt="Bandcamp"></a>
+            <a href="https://linktr.ee/september.again" target="_blank" rel="noopener"><img src="./social_linktree.png" alt="Linktree"></a>
         </div>
     </nav>
 
     <header id="home">
-        <div class="hero-bg"></div>
+        <div class="hero-bg" role="img" aria-label="September Again"></div>
+        <h1 class="visually-hidden">September Again – metal alternatif</h1>
     </header>
 
     <section id="bio" class="section-padding">
         <h2><span class="lang-fr">BIOGRAPHIE</span><span class="lang-en">BIOGRAPHY</span></h2>
         <p class="bio-text lang-fr">
-            Né dans les Alpes française, <strong>September Again</strong> développe depuis plusieurs années un metal alternatif.
+            Né dans les Alpes françaises, <strong>September Again</strong> forge un metal alternatif où les guitares lourdes croisent les nappes électroniques et les voix habitées.
             <br><br>
-            Après un premier EP, <em>Insomniac</em>, le groupe affine son identité sur <em>From Nothing to Nowhere</em>, un album où les guitares denses se mêlent à des nappes électroniques et à des voix habitées, entre tension et fragilité.
+            Après un premier EP, <em>Insomniac</em> (2017), le groupe trouve son identité avec l’album <em>From Nothing to Nowhere</em> (2020), entre tension et fragilité.
             <br><br>
-            Avec <strong>Seven Years</strong>, September Again affine sa signature : des riffs qui tranchent, des mélodies fortes, une tension permanente entre force et vulnérabilité. L’album explore nos fractures intérieures et la manière dont la musique peut absorber, révéler et recoller ce qui reste.
+            Avec <strong>Seven Years</strong> (2025), September Again affirme sa signature : des riffs tranchants, des mélodies fortes et une tension permanente entre puissance et vulnérabilité. L’album explore nos fractures intérieures, et la façon dont la musique peut les absorber, les révéler, puis recoller ce qui reste.
         </p>
         <p class="bio-text lang-en">
-            Born in the French Alps, <strong>September Again</strong> has been crafting an alternative metal for years.
+            Born in the French Alps, <strong>September Again</strong> forges an alternative metal where heavy guitars meet electronic textures and haunted vocals.
             <br><br>
-            After a debut EP, <em>Insomniac</em>, the band honed its identity on <em>From Nothing to Nowhere</em>, an album where dense guitars blend with electronic layers and haunted vocals, balancing tension and fragility.
+            After a debut EP, <em>Insomniac</em> (2017), the band found its identity with the album <em>From Nothing to Nowhere</em> (2020), balancing tension and fragility.
             <br><br>
-            With <strong>Seven Years</strong>, September Again sharpens its signature: cutting riffs, strong melodies, and a constant tension between power and vulnerability. The album explores our inner fractures and how music can absorb, reveal, and mend what remains.
+            With <strong>Seven Years</strong> (2025), September Again asserts its signature: cutting riffs, strong melodies and a constant tension between power and vulnerability. The album explores our inner fractures, and how music can absorb them, reveal them, then mend what remains.
         </p>
     </section>
 
     <section id="music" class="section-padding">
         <h2><span class="lang-fr">DISCOGRAPHIE</span><span class="lang-en">DISCOGRAPHY</span></h2>
         <div class="album-grid">
-            <a href="https://septemberagain.bandcamp.com/album/seven-years-vinyle-digital" target="_blank" class="album-link">
+            <a href="https://septemberagain.bandcamp.com/album/seven-years-vinyle-digital" target="_blank" rel="noopener" class="album-link">
                 <div class="album-card">
-                    <img src="./seven_years.jpg" alt="Seven Years Cover" class="album-cover">
+                    <img src="./seven_years.jpg" alt="Seven Years Cover" class="album-cover" loading="lazy">
                     <div class="album-header">
                         <div class="album-title">SEVEN YEARS</div>
                         <div class="album-date">2025</div>
@@ -259,9 +281,9 @@
                     <p class="tracklist">Mirrors // Twisted // Caged // Distorted n Sweet // Cyan...</p>
                 </div>
             </a>
-            <a href="https://septemberagain.bandcamp.com/album/from-nothing-to-nowhere" target="_blank" class="album-link">
+            <a href="https://septemberagain.bandcamp.com/album/from-nothing-to-nowhere" target="_blank" rel="noopener" class="album-link">
                 <div class="album-card">
-                    <img src="./from_nothing_to_nowhere.jpg" alt="From Nothing to Nowhere Cover" class="album-cover">
+                    <img src="./from_nothing_to_nowhere.jpg" alt="From Nothing to Nowhere Cover" class="album-cover" loading="lazy">
                     <div class="album-header">
                         <div class="album-title">FROM NOTHING TO NOWHERE</div>
                         <div class="album-date">2020</div>
@@ -269,9 +291,9 @@
                     <p class="tracklist">Pretentious // Clarity // Circles // Fragment...</p>
                 </div>
             </a>
-            <a href="https://septemberagain.bandcamp.com/album/insomniac" target="_blank" class="album-link">
+            <a href="https://septemberagain.bandcamp.com/album/insomniac" target="_blank" rel="noopener" class="album-link">
                 <div class="album-card">
-                    <img src="./insomniac.jpg" alt="Insomniac Cover" class="album-cover">
+                    <img src="./insomniac.jpg" alt="Insomniac Cover" class="album-cover" loading="lazy">
                     <div class="album-header">
                         <div class="album-title">INSOMNIAC</div>
                         <div class="album-date">2017</div>
@@ -285,50 +307,53 @@
     <section id="streaming">
         <h2 style="text-align: center; border: none; padding: 0;"><span class="lang-fr">PLATEFORMES DIGITALES</span><span class="lang-en">DIGITAL PLATFORMS</span></h2>
         <div class="streaming-list">
-            <a href="https://play.qobuz.com/artist/3031191" target="_blank" class="stream-btn">Qobuz</a>
-            <a href="https://www.deezer.com/fr/artist/11288106" target="_blank" class="stream-btn">Deezer</a>
-            <a href="https://septemberagain.bandcamp.com/music" target="_blank" class="stream-btn">Bandcamp</a>
-            <a href="https://music.apple.com/fr/artist/september-again/1217780116" target="_blank" class="stream-btn">Apple Music</a>
-            <a href="https://music.youtube.com/channel/UCFxSUNTOw8edEQCSxj9ybBg" target="_blank" class="stream-btn">YouTube Music</a>
+            <a href="https://play.qobuz.com/artist/3031191" target="_blank" rel="noopener" class="stream-btn">Qobuz</a>
+            <a href="https://www.deezer.com/fr/artist/11288106" target="_blank" rel="noopener" class="stream-btn">Deezer</a>
+            <a href="https://septemberagain.bandcamp.com/music" target="_blank" rel="noopener" class="stream-btn">Bandcamp</a>
+            <a href="https://music.apple.com/fr/artist/september-again/1217780116" target="_blank" rel="noopener" class="stream-btn">Apple Music</a>
+            <a href="https://music.youtube.com/channel/UCFxSUNTOw8edEQCSxj9ybBg" target="_blank" rel="noopener" class="stream-btn">YouTube Music</a>
         </div>
     </section>
 
     <section id="videos" class="section-padding">
-        <h2><span class="lang-fr">CLIPS</span><span class="lang-en">MUSIC VIDEOS</span></h2>
+        <h2><span class="lang-fr">CLIPS</span><span class="lang-en">VIDEOS</span></h2>
         <div class="video-grid">
-            <div class="video-item"><a href="https://youtu.be/L1h2RYnM9Bw" target="_blank" class="video-link"><img src="https://img.youtube.com/vi/L1h2RYnM9Bw/maxresdefault.jpg" alt="Lighting Box"><div class="video-overlay">LIGHTING BOX</div></a></div>
-            <div class="video-item"><a href="https://youtu.be/rx_E5btTirc" target="_blank" class="video-link"><img src="https://img.youtube.com/vi/rx_E5btTirc/maxresdefault.jpg" alt="Out Of Words"><div class="video-overlay">OUT OF WORDS</div></a></div>
-            <div class="video-item"><a href="https://www.youtube.com/watch?v=2Lq1h47QWhE" target="_blank" class="video-link"><img src="./thumb_mirrors.png" alt="Mirrors"><div class="video-overlay">MIRRORS</div></a></div>
-            <div class="video-item"><a href="https://www.youtube.com/watch?v=SA9sbUJOWD0" target="_blank" class="video-link"><img src="./thumb_twisted.png" alt="Twisted"><div class="video-overlay">TWISTED</div></a></div>
-            <div class="video-item"><a href="https://youtu.be/IrfZR0SW34k" target="_blank" class="video-link"><img src="./thumb_Caged.png" alt="Caged"><div class="video-overlay">CAGED</div></a></div>
-            <div class="video-item"><a href="https://youtu.be/1brwj5MbLoY" target="_blank" class="video-link"><img src="./thumb_DistortedNSweet.png" alt="Distorted N Sweet"><div class="video-overlay">DISTORTED N SWEET</div></a></div>
-            <div class="video-item"><a href="https://youtu.be/fYSDNC6ReLA" target="_blank" class="video-link"><img src="./thumb_cyan.png" alt="Cyan"><div class="video-overlay">CYAN</div></a></div>
-            <div class="video-item"><a href="https://youtu.be/KK2kCKsIaGk" target="_blank" class="video-link"><img src="./thumb_InWhichIFade.png" alt="In Which I Fade"><div class="video-overlay">IN WHICH I FADE</div></a></div>
-            <div class="video-item"><a href="https://youtu.be/YA_LDhFWPqM" target="_blank" class="video-link"><img src="./thumb_prizm.png" alt="Prizm"><div class="video-overlay">PRIZM</div></a></div>
-            <div class="video-item"><a href="https://youtu.be/LLh2WisOAJM" target="_blank" class="video-link"><img src="./thumb_ThisCurse.png" alt="This Curse"><div class="video-overlay">THIS CURSE</div></a></div>
+            <div class="video-item"><a href="https://youtu.be/L1h2RYnM9Bw" target="_blank" rel="noopener" class="video-link"><img src="https://img.youtube.com/vi/L1h2RYnM9Bw/maxresdefault.jpg" loading="lazy" alt="Lighting Box"><div class="video-overlay">LIGHTING BOX</div></a></div>
+            <div class="video-item"><a href="https://youtu.be/rx_E5btTirc" target="_blank" rel="noopener" class="video-link"><img src="https://img.youtube.com/vi/rx_E5btTirc/maxresdefault.jpg" loading="lazy" alt="Out Of Words"><div class="video-overlay">OUT OF WORDS</div></a></div>
+            <div class="video-item"><a href="https://www.youtube.com/watch?v=2Lq1h47QWhE" target="_blank" rel="noopener" class="video-link"><img src="./thumb_mirrors.jpg" loading="lazy" alt="Mirrors"><div class="video-overlay">MIRRORS</div></a></div>
+            <div class="video-item"><a href="https://www.youtube.com/watch?v=SA9sbUJOWD0" target="_blank" rel="noopener" class="video-link"><img src="./thumb_twisted.jpg" loading="lazy" alt="Twisted"><div class="video-overlay">TWISTED</div></a></div>
+            <div class="video-item"><a href="https://youtu.be/IrfZR0SW34k" target="_blank" rel="noopener" class="video-link"><img src="./thumb_Caged.jpg" loading="lazy" alt="Caged"><div class="video-overlay">CAGED</div></a></div>
+            <div class="video-item"><a href="https://youtu.be/1brwj5MbLoY" target="_blank" rel="noopener" class="video-link"><img src="./thumb_DistortedNSweet.jpg" loading="lazy" alt="Distorted N Sweet"><div class="video-overlay">DISTORTED N SWEET</div></a></div>
+            <div class="video-item"><a href="https://youtu.be/fYSDNC6ReLA" target="_blank" rel="noopener" class="video-link"><img src="./thumb_cyan.jpg" loading="lazy" alt="Cyan"><div class="video-overlay">CYAN</div></a></div>
+            <div class="video-item"><a href="https://youtu.be/KK2kCKsIaGk" target="_blank" rel="noopener" class="video-link"><img src="./thumb_InWhichIFade.jpg" loading="lazy" alt="In Which I Fade"><div class="video-overlay">IN WHICH I FADE</div></a></div>
+            <div class="video-item"><a href="https://youtu.be/YA_LDhFWPqM" target="_blank" rel="noopener" class="video-link"><img src="./thumb_prizm.jpg" loading="lazy" alt="Prizm"><div class="video-overlay">PRIZM</div></a></div>
+            <div class="video-item"><a href="https://youtu.be/LLh2WisOAJM" target="_blank" rel="noopener" class="video-link"><img src="./thumb_ThisCurse.jpg" loading="lazy" alt="This Curse"><div class="video-overlay">THIS CURSE</div></a></div>
         </div>
     </section>
 
     <footer id="contact">
         <div class="contact-info">
             <h2>
-                <span class="lang-fr">CONTACTEZ-NOUS</span>
-                <span class="lang-en">CONTACT US</span>
+<span class="lang-fr">CONTACT &amp; BOOKING</span><span class="lang-en">CONTACT &amp; BOOKING</span>
             </h2>
             
+            <p class="booking-intro">
+                <span class="lang-fr">Salles, festivals, organisateurs : pour programmer September Again, écrivez à <a href="mailto:booking@septemberagain.fr">booking@septemberagain.fr</a>. Pour tout le reste, utilisez le formulaire ci-dessous.</span>
+                <span class="lang-en">Venues, festivals, promoters: to book September Again, write to <a href="mailto:booking@septemberagain.fr">booking@septemberagain.fr</a>. For anything else, use the form below.</span>
+            </p>
+
             <form id="my-form" class="contact-form" action="https://formspree.io/f/mjkzvqok" method="POST">
                 <div class="form-group">
-                    <input type="text" name="name" placeholder="NAME" required>
+                    <input type="text" name="name" placeholder="NOM" data-ph-fr="NOM" data-ph-en="NAME" aria-label="Nom" required>
                 </div>
                 <div class="form-group">
-                    <input type="email" name="email" placeholder="EMAIL" required>
+                    <input type="email" name="email" placeholder="EMAIL" data-ph-fr="EMAIL" data-ph-en="EMAIL" aria-label="Email" required>
                 </div>
                 <div class="form-group">
-                    <textarea name="message" rows="5" placeholder="MESSAGE" required></textarea>
+                    <textarea name="message" rows="5" placeholder="MESSAGE" data-ph-fr="MESSAGE" data-ph-en="MESSAGE" aria-label="Message" required></textarea>
                 </div>
                 <button id="my-form-button" type="submit" class="form-submit-btn">
-                    <span class="lang-fr">ENVOYER</span>
-                    <span class="lang-en">SEND</span>
+<span class="lang-fr">ENVOYER</span><span class="lang-en">SEND</span>
                 </button>
                 <p id="my-form-status"></p>
             </form>
@@ -347,43 +372,54 @@
         </div>
 
         <div class="epk-container">
-            <a href="./SeptemberAgain_EPK.pdf" download class="epk-btn">⬇ DOWNLOAD PRESS KIT (PDF)</a>
+            <a href="./SeptemberAgain_EPK.pdf" download class="epk-btn">⬇ <span class="lang-fr">DOSSIER DE PRESSE (PDF)</span><span class="lang-en">PRESS KIT (PDF)</span></a>
         </div>
-        <p style="margin-top:50px; font-size:0.7rem; color:#555;">&copy; 2025 SEPTEMBER AGAIN. DESIGNED BY THE SHATTERED REFLECTION.</p>
+        <p style="margin-top:50px; font-size:0.7rem; color:#555;">&copy; <span id="year">2026</span> SEPTEMBER AGAIN. DESIGNED BY THE SHATTERED REFLECTION.</p>
     </footer>
 
     <script>
+        function setLanguage(lang) {
+            const en = lang === 'en';
+            document.body.classList.toggle('english-mode', en);
+            document.documentElement.lang = en ? 'en' : 'fr';
+            document.getElementById('btn-fr').classList.toggle('active-lang', !en);
+            document.getElementById('btn-en').classList.toggle('active-lang', en);
+            document.querySelectorAll('[data-ph-fr]').forEach(el => { el.placeholder = en ? el.dataset.phEn : el.dataset.phFr; });
+            try { localStorage.setItem('sa-lang', lang); } catch (e) {}
+        }
         function toggleLanguage() {
-            document.body.classList.toggle('english-mode');
-            const btnFr = document.getElementById('btn-fr');
-            const btnEn = document.getElementById('btn-en');
-            if (document.body.classList.contains('english-mode')) {
-                btnFr.classList.remove('active-lang');
-                btnEn.classList.add('active-lang');
-            } else {
-                btnEn.classList.remove('active-lang');
-                btnFr.classList.add('active-lang');
-            }
+            setLanguage(document.body.classList.contains('english-mode') ? 'fr' : 'en');
         }
+        (function () {
+            let saved = null;
+            try { saved = localStorage.getItem('sa-lang'); } catch (e) {}
+            if (saved === 'en') setLanguage('en');
+        })();
 
+        const navLinks = document.getElementById('navLinks');
+        const hamburger = document.querySelector('.hamburger');
         function toggleMenu() {
-            const navLinks = document.getElementById('navLinks');
-            navLinks.classList.toggle('active');
+            const open = navLinks.classList.toggle('active');
+            hamburger.setAttribute('aria-expanded', open);
         }
-
+        function closeMenu() {
+            navLinks.classList.remove('active');
+            hamburger.setAttribute('aria-expanded', 'false');
+        }
         document.addEventListener('click', function(event) {
-            const navLinks = document.getElementById('navLinks');
-            const hamburger = document.querySelector('.hamburger');
             if (navLinks.classList.contains('active') && !navLinks.contains(event.target) && !hamburger.contains(event.target)) {
-                navLinks.classList.remove('active');
+                closeMenu();
             }
         });
 
-        var form = document.getElementById("my-form");
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const form = document.getElementById("my-form");
+        const ERROR_MSG = '<span class="lang-fr">OUPS, LE MESSAGE N’EST PAS PARTI. RÉESSAYEZ OU ÉCRIVEZ-NOUS PAR EMAIL.</span><span class="lang-en">OOPS, THE MESSAGE WAS NOT SENT. PLEASE TRY AGAIN OR EMAIL US.</span>';
         async function handleSubmit(event) {
             event.preventDefault();
-            var status = document.getElementById("my-form-status");
-            var data = new FormData(event.target);
+            const status = document.getElementById("my-form-status");
+            const data = new FormData(event.target);
             fetch(event.target.action, {
                 method: form.method,
                 body: data,
@@ -393,9 +429,9 @@
                     status.innerHTML = '<span class="lang-fr">MERCI ! MESSAGE ENVOYÉ.</span><span class="lang-en">THANKS! MESSAGE SENT.</span>';
                     form.reset();
                 } else {
-                    status.innerHTML = "Oops! Error.";
+                    status.innerHTML = ERROR_MSG;
                 }
-            }).catch(error => { status.innerHTML = "Oops! Error."; });
+            }).catch(() => { status.innerHTML = ERROR_MSG; });
         }
         form.addEventListener("submit", handleSubmit);
     </script>
