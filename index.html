@@ -182,20 +182,21 @@
             body { font-size: 15px; line-height: 1.55; padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
             .topbar { padding: 0 8px 0 16px; }
             .logo img { height: 34px; }
-            .topbar .links, .topbar .socials { display: none; }
+            .topbar .links, .topbar .lang-switch { display: none; }
+            .topbar .socials a { width: 34px; height: 40px; }
+            .topbar .socials img { width: 19px; height: 19px; }
             .burger { display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; }
             .burger .x, .menu-open .burger .bars { display: none; }
             .menu-open .burger .x { display: block; }
-            .top-right { display: flex; align-items: center; gap: 4px; }
+            .top-right { display: flex; align-items: center; gap: 0; }
 
-            .menu { position: fixed; z-index: 40; top: var(--top); left: 0; right: 0; bottom: calc(64px + env(safe-area-inset-bottom)); background: var(--bg); padding: 24px 24px calc(24px + env(safe-area-inset-bottom)); flex-direction: column; overflow-y: auto; }
+            .menu { position: fixed; z-index: 40; top: var(--top); left: 0; right: 0; max-height: calc(100svh - var(--top) - 64px - env(safe-area-inset-bottom)); background: var(--bg2); border-bottom: 1px solid var(--line); box-shadow: 0 0 0 100vmax rgba(0,0,0,.55); padding: 8px 20px 20px; flex-direction: column; overflow-y: auto; }
             .menu-open .menu { display: flex; }
             .menu-open { overflow: hidden; }
-            .menu > a { font-family: var(--titles); font-size: 30px; line-height: 1; padding: 12px 0; border-bottom: 1px solid var(--line); }
-            .menu > a.shop { color: var(--cyan); border: 0; }
-            .menu .btn { margin-top: 16px; font-size: 13px; }
-            .menu .socials { margin-top: auto; padding-top: 24px; justify-content: space-between; }
-            .menu .socials a { width: 48px; height: 48px; }
+            .menu > a { font-family: var(--small); font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; font-size: 15px; color: var(--soft); padding: 15px 0; border-bottom: 1px solid var(--line); }
+            .menu > a.shop { color: var(--cyan); }
+            .menu .btn { border: 1px solid var(--ink); margin-top: 18px; font-family: var(--small); font-weight: 600; letter-spacing: 1px; font-size: 13px; padding: 13px; color: var(--ink); }
+            .menu .menu-lang { align-self: center; margin-top: 12px; font-size: 13px; padding: 10px 16px; }
 
             .tabbar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed; z-index: 45; left: 0; right: 0; bottom: 0; height: calc(64px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: var(--bg2); border-top: 1px solid var(--line); }
             .tabbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--mute); font-size: 12px; font-weight: 600; }
@@ -215,9 +216,6 @@
             .hero h1 { font-size: 13px; margin-bottom: 4px; }
             .hero p { font-size: 17px; line-height: 1.4; }
             .ctas { flex-direction: column; gap: 10px; }
-            .hero-socials { display: flex; justify-content: center; padding-top: 8px; }
-            .hero-socials a { width: 44px; height: 44px; }
-            .hero-socials img { width: 20px; height: 20px; }
 
             .album { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px; align-items: center; }
             .album .cover { width: 132px; height: 132px; box-shadow: none; }
@@ -282,7 +280,7 @@
             footer { flex-direction: column-reverse; padding: 24px 20px; font-size: 13px; }
             footer nav { gap: 8px 16px; }
         }
-        @media (min-width: 769px) { .hero-socials { display: none; } }
+
     </style>
 </head>
 <body>
@@ -300,7 +298,7 @@
         </nav>
 
         <div class="top-right">
-            <button class="lang-switch" type="button" aria-label="Changer de langue / Switch language" onclick="toggleLanguage()"><span id="btn-fr" class="active-lang">FR</span> | <span id="btn-en">EN</span></button>
+            <button class="lang-switch" type="button" aria-label="Changer de langue / Switch language" onclick="toggleLanguage()"><span class="l-fr active-lang">FR</span> | <span class="l-en">EN</span></button>
             <div class="socials">
                 <a href="https://www.facebook.com/SeptemberAgain" target="_blank" rel="noopener"><img src="./social_facebook.png" alt="Facebook" width="22" height="22"></a>
                 <a href="https://www.instagram.com/september_again/" target="_blank" rel="noopener"><img src="./social_instagram.png" alt="Instagram" width="22" height="22"></a>
@@ -325,14 +323,7 @@
         <a href="#booking" onclick="closeMenu()">Booking</a>
         <a class="shop" href="https://septemberagain.bandcamp.com/merch" target="_blank" rel="noopener">Shop</a>
         <a class="btn" href="./SeptemberAgain_EPK.pdf" download><span class="lang-fr">DOSSIER DE PRESSE (PDF)</span><span class="lang-en">PRESS KIT (PDF)</span></a>
-        <div class="socials">
-            <a href="https://www.facebook.com/SeptemberAgain" target="_blank" rel="noopener"><img src="./social_facebook.png" alt="Facebook" width="22" height="22"></a>
-            <a href="https://www.instagram.com/september_again/" target="_blank" rel="noopener"><img src="./social_instagram.png" alt="Instagram" width="22" height="22"></a>
-            <a href="https://www.tiktok.com/@septemberagainband" target="_blank" rel="noopener"><img src="./social_tiktok.png" alt="TikTok" width="22" height="22"></a>
-            <a href="https://www.youtube.com/c/septemberagainsa" target="_blank" rel="noopener"><img src="./social_youtube.png" alt="YouTube" width="22" height="22"></a>
-            <a href="https://septemberagain.bandcamp.com/music" target="_blank" rel="noopener"><img src="./social_bandcamp.png" alt="Bandcamp" width="22" height="22"></a>
-            <a href="https://linktr.ee/september.again" target="_blank" rel="noopener"><img src="./social_linktree.png" alt="Linktree" width="22" height="22"></a>
-        </div>
+        <button class="lang-switch menu-lang" type="button" onclick="toggleLanguage()"><span class="l-fr active-lang">FR</span> | <span class="l-en">EN</span></button>
     </div>
 
     <main>
@@ -353,14 +344,6 @@
             </div>
         </section>
 
-        <div class="socials hero-socials">
-            <a href="https://www.facebook.com/SeptemberAgain" target="_blank" rel="noopener"><img src="./social_facebook.png" alt="Facebook" width="20" height="20"></a>
-            <a href="https://www.instagram.com/september_again/" target="_blank" rel="noopener"><img src="./social_instagram.png" alt="Instagram" width="20" height="20"></a>
-            <a href="https://www.tiktok.com/@septemberagainband" target="_blank" rel="noopener"><img src="./social_tiktok.png" alt="TikTok" width="20" height="20"></a>
-            <a href="https://www.youtube.com/c/septemberagainsa" target="_blank" rel="noopener"><img src="./social_youtube.png" alt="YouTube" width="20" height="20"></a>
-            <a href="https://septemberagain.bandcamp.com/music" target="_blank" rel="noopener"><img src="./social_bandcamp.png" alt="Bandcamp" width="20" height="20"></a>
-            <a href="https://linktr.ee/september.again" target="_blank" rel="noopener"><img src="./social_linktree.png" alt="Linktree" width="20" height="20"></a>
-        </div>
 
         <section id="album" class="wrap album">
             <img class="cover" src="./seven_years.jpg" alt="Pochette de l’album Seven Years" width="540" height="540">
@@ -546,8 +529,8 @@
             const en = lang === 'en';
             document.body.classList.toggle('english-mode', en);
             document.documentElement.lang = en ? 'en' : 'fr';
-            document.getElementById('btn-fr').classList.toggle('active-lang', !en);
-            document.getElementById('btn-en').classList.toggle('active-lang', en);
+            document.querySelectorAll('.l-fr').forEach(el => el.classList.toggle('active-lang', !en));
+            document.querySelectorAll('.l-en').forEach(el => el.classList.toggle('active-lang', en));
             document.querySelectorAll('[data-ph-fr]').forEach(el => { el.placeholder = en ? el.dataset.phEn : el.dataset.phFr; });
             document.querySelectorAll('option[data-fr]').forEach(el => { el.textContent = en ? el.dataset.en : el.dataset.fr; });
             try { localStorage.setItem('sa-lang', lang); } catch (e) {}
